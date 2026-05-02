@@ -1,0 +1,66 @@
+
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary mb-4">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">PetDB</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/owners">Owners</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/pets">Pets</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        
+        <h1>Edit owner</h1>
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">First Name</label>
+                <input type="text" name="firstname" class="form-control" <% if (owner != null) { %> value="<%=owner.firstname%>" <% } %> required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Last Name</label>
+                <input type="text" name="lastname" class="form-control" <% if (owner != null) { %> value="<%=owner.lastname%>" <% } %>" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" <% if (owner != null) { %> value="<%=owner.email%>" <% } %>>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Street</label>
+                <input type="text" name="street" class="form-control" <% if (owner != null) { %> value="<%=owner.street%>" <% } %>>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Number</label>
+                <input type="text" name="number" class="form-control" <% if (owner != null) { %> value="<%=owner.number%>" <% } %>>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Postal Code</label>
+                <input type="text" name="postal_code" class="form-control" <% if (owner != null) { %> value="<%=owner.postal_code%>" <% } %>>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">City</label>
+                <input type="text" name="city" class="form-control" <% if (owner != null) { %> value="<%=owner.city%>" <% } %>>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Country</label>
+                <select name="country" class="form-select">
+                    <option value="">Select country</option>
+                    <option value="NL" <% if (owner != null) { %> <%if (owner.country == "NL") {%>selected<% } %> <% } %> >Netherlands</option>
+                    <option value="BE" <% if (owner != null) { %> <%if (owner.country == "BE") {%>selected<% } %> <% } %> >Belgium</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Aanpassen</button>
+            <a href="/owners" class="btn btn-outline-secondary">Annuleren</a>
+        </form>
+    </div>

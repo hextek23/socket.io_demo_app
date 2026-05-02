@@ -1,0 +1,39 @@
+<div class="demo-container">
+  <h2>Real-time Communicatie Demo</h2>
+  
+  <ul id="messages" style="height: 200px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+    </ul>
+
+  <form id="chat-form">
+    <input id="message-input" autocomplete="off" placeholder="Typ een bericht..." required style="width: 70%; padding: 5px;"/>
+    <button type="submit" style="padding: 5px 15px;">Verstuur</button>
+  </form>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  // Initialiseer de connectie met de server
+  const socket = io();
+
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('message-input');
+  const messages = document.getElementById('messages');
+
+  // Als we het formulier indienen...
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (input.value) {
+      // Stuur het event "chat_message" naar de server
+      socket.emit('chat_message', input.value);
+      input.value = ''; // Maak het inputveld leeg
+    }
+  });
+
+  // Luister naar "chat_message" events VAN de server
+  socket.on('chat_message', function(msg) {
+    const item = document.createElement('li');
+    item.textContent = msg;
+    messages.appendChild(item);
+    messages.scrollTop = messages.scrollHeight; // Scroll automatisch naar beneden
+  });
+</script>

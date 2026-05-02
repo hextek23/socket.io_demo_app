@@ -1,0 +1,30 @@
+{
+  "name": "toetsexpress",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon --ext ts --exec ts-node ./server/app.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "express-ejs-layouts": "^2.5.1",
+    "postgres": "^3.4.9",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^5.0.6",
+    "@types/express-ejs-layouts": "^2.5.4",
+    "nodemon": "^3.1.14",
+    "supabase": "^2.93.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
